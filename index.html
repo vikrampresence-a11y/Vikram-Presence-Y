@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+		rel="stylesheet" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	<link rel="icon" href="/favicon.ico" />
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Vikram Presence | Digital Products for Mindset Transformation</title>
+	<meta name="description" content="Premium digital products for clarity, discipline, and confidence. Ebooks and courses by Vikram Presence." />
+  <script type="module" crossorigin src="/assets/index-Ch2FwUXh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B6661SLz.css">
+  <link rel="stylesheet" href="/assets/premium.css?v=2">
+  <link rel="stylesheet" href="/assets/store-premium.css?v=2">
+  <script src="/assets/store-engine.js?v=2" defer></script>
+  <script src="/assets/google-auth.js?v=2" defer></script>
+  <style>
+    /* All base styles are in /assets/premium.css — this block holds
+       only mobile-menu + social-section component styles below. */
+    img { transition: opacity 0.3s ease; }
+    img[src=""] { opacity: 0; }
+
+
+    /* ============================================================
+       CUSTOM MOBILE MENU - Tharun Speaks Style
+       Hides the React default and shows our clean overlay
+    ============================================================ */
+
+    /* Hide the default React mobile menu */
+    .vp-react-mobile-menu-hidden {
+        display: none !important;
+    }
+
+    /* Custom Menu Overlay */
+    #vp-mobile-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(8, 10, 20, 0.96);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+    }
+    #vp-mobile-menu.open {
+        display: flex;
+        animation: vpMenuIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes vpMenuIn {
+        from { opacity: 0; transform: scale(0.97); }
+        to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes vpMenuOut {
+        from { opacity: 1; transform: scale(1); }
+        to   { opacity: 0; transform: scale(0.97); }
+    }
+
+    /* Menu Header */
+    #vp-mobile-menu .vpm-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    #vp-mobile-menu .vpm-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+    }
+    #vp-mobile-menu .vpm-brand-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(226,240,52,0.4);
+    }
+    #vp-mobile-menu .vpm-brand-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.02em;
+    }
+    #vp-mobile-menu .vpm-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 300;
+        transition: background 0.2s ease, transform 0.2s ease;
+        line-height: 1;
+    }
+    #vp-mobile-menu .vpm-close:hover {
+        background: rgba(226,240,52,0.15);
+        color: #E2F034;
+        transform: rotate(90deg);
+    }
+
+    /* Nav Links */
+    #vp-mobile-menu .vpm-nav {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 8px 0;
+        overflow-y: auto;
+    }
+    #vp-mobile-menu .vpm-nav a {
+        display: block;
+        padding: 22px 28px;
+        font-size: 20px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        letter-spacing: -0.01em;
+        transition: color 0.2s ease, padding-left 0.25s ease;
+        position: relative;
+    }
+    #vp-mobile-menu .vpm-nav a:first-child {
+        border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    #vp-mobile-menu .vpm-nav a:hover {
+        color: #E2F034;
+        padding-left: 36px;
+    }
+    #vp-mobile-menu .vpm-nav a.vip-link {
+        color: #E2F034;
+        font-weight: 700;
+        text-shadow: 0 0 20px rgba(226,240,52,0.5);
+    }
+    #vp-mobile-menu .vpm-nav a.active {
+        color: #E2F034;
+    }
+
+    /* Staggered animation for nav items */
+    #vp-mobile-menu.open .vpm-nav a {
+        animation: vpNavItemIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    #vp-mobile-menu.open .vpm-nav a:nth-child(1) { animation-delay: 0.05s; }
+    #vp-mobile-menu.open .vpm-nav a:nth-child(2) { animation-delay: 0.1s; }
+    #vp-mobile-menu.open .vpm-nav a:nth-child(3) { animation-delay: 0.15s; }
+    #vp-mobile-menu.open .vpm-nav a:nth-child(4) { animation-delay: 0.2s; }
+    #vp-mobile-menu.open .vpm-nav a:nth-child(5) { animation-delay: 0.25s; }
+    @keyframes vpNavItemIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Footer CTA */
+    #vp-mobile-menu .vpm-footer {
+        padding: 24px 28px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+    }
+    #vp-mobile-menu .vpm-buy-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 18px 32px;
+        background: #E2F034;
+        color: #0a0a0a;
+        font-size: 16px;
+        font-weight: 800;
+        border-radius: 100px;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 30px rgba(226,240,52,0.3);
+    }
+    #vp-mobile-menu .vpm-buy-btn:hover {
+        background: #d4e22e;
+        box-shadow: 0 0 50px rgba(226,240,52,0.5);
+        transform: scale(1.02);
+    }
+    #vp-mobile-menu .vpm-login-btn {
+        color: rgba(255,255,255,0.5);
+        font-size: 14px;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+    #vp-mobile-menu .vpm-login-btn:hover {
+        color: #fff;
+    }
+
+    /* Stagger footer */
+    #vp-mobile-menu.open .vpm-footer {
+        animation: vpFooterIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+    @keyframes vpFooterIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       SOCIAL MEDIA HANDLES SECTION
+    ============================================================ */
+    #vp-social-section {
+        padding: 80px 24px;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+    #vp-social-section .vps-label {
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.3);
+        margin-bottom: 28px;
+    }
+    #vp-social-section .vps-title {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.03em;
+        margin-bottom: 40px;
+        line-height: 1.2;
+    }
+    #vp-social-section .vps-title span {
+        color: #E2F034;
+    }
+    .vps-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        text-decoration: none;
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+    }
+    .vps-card:hover {
+        background: rgba(255,255,255,0.07);
+        border-color: rgba(226,240,52,0.25);
+        transform: translateX(6px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .vps-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 2px solid rgba(255,255,255,0.1);
+        background: rgba(255,255,255,0.05);
+    }
+    .vps-info {
+        flex: 1;
+        min-width: 0;
+    }
+    .vps-name {
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+    .vps-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: rgba(255,255,255,0.45);
+        font-weight: 500;
+    }
+    .vps-meta svg {
+        flex-shrink: 0;
+    }
+    .vps-arrow {
+        color: rgba(255,255,255,0.2);
+        font-size: 18px;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .vps-card:hover .vps-arrow {
+        color: #E2F034;
+        transform: translateX(3px);
+    }
+  </style>
+</head>
+
+<body>
+	<div id="root"></div>
+	<style>
+		/* CSS fallback for hiding injected elements */
+		[data-hide-me="true"] {
+			display: none !important;
+			opacity: 0 !important;
+			visibility: hidden !important;
+			pointer-events: none !important;
+			height: 0 !important;
+			overflow: hidden !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			border: none !important;
+		}
+	</style>
+	<script>
+		// ============================================================
+		//  PREMIUM JS ENGINE — scroll reveal, navbar, ambient
+		// ============================================================
+		(function() {
+			// 1. Navbar scroll state
+			function onScroll() {
+				if (window.scrollY > 20) document.body.classList.add('vp-scrolled');
+				else document.body.classList.remove('vp-scrolled');
+			}
+			window.addEventListener('scroll', onScroll, { passive: true });
+			onScroll();
+
+			// 2. Intersection Observer — scroll reveals
+			function initReveal() {
+				const io = new IntersectionObserver((entries) => {
+					entries.forEach(en => {
+						if (en.isIntersecting) {
+							en.target.classList.add('vp-visible');
+							io.unobserve(en.target);
+						}
+					});
+				}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+				// Observe section headings and cards
+				const selector = 'h1,h2,h3,[class*="rounded-2xl"],[class*="grid"]>*,section>div>div,footer';
+				document.querySelectorAll(selector).forEach((el, i) => {
+					el.classList.add('vp-reveal');
+					const delay = Math.min(i % 6, 5);
+					if (delay > 0) el.classList.add('vp-reveal-delay-' + delay);
+					io.observe(el);
+				});
+			}
+
+			// Re-run reveal when React re-renders
+			const revealObserver = new MutationObserver(function() {
+				initReveal();
+			});
+
+			document.addEventListener('DOMContentLoaded', function() {
+				revealObserver.observe(document.getElementById('root'), { childList: true, subtree: true });
+				setTimeout(initReveal, 800);
+			});
+		})();
+
+		// ============================================================
+		//  CUSTOM MOBILE MENU - Tharun Speaks Style
+		// ============================================================
+		(function() {
+			const NAV_LINKS = [
+				{ name: 'Home', path: '/' },
+				{ name: 'VIP', path: '/#vip', vip: true },
+				{ name: 'Shop', path: '/shop' },
+				{ name: 'About', path: '/about' },
+				{ name: 'Contact', path: '/contact' },
+			];
+
+			function createMenu() {
+				if (document.getElementById('vp-mobile-menu')) return;
+
+				// Build the custom overlay
+				const menu = document.createElement('div');
+				menu.id = 'vp-mobile-menu';
+				menu.innerHTML = `
+					<div class="vpm-header">
+						<a href="/" class="vpm-brand">
+							<img class="vpm-brand-avatar" src="/assets/vp-logo.jpg" alt="Vikram Presence" onerror="this.style.display='none'">
+							<span class="vpm-brand-name">Vikram Presence</span>
+						</a>
+						<button class="vpm-close" id="vpm-close-btn" aria-label="Close menu">&#x2715;</button>
+					</div>
+					<nav class="vpm-nav">
+						${NAV_LINKS.map(l => `
+							<a href="${l.path}" class="${l.vip ? 'vip-link' : ''} ${location.pathname === l.path ? 'active' : ''}">${l.name}</a>
+						`).join('')}
+					</nav>
+					<div class="vpm-footer">
+						<a href="/shop" class="vpm-buy-btn">Buy Now</a>
+						<a href="/login" class="vpm-login-btn">Already have an account? Login</a>
+					</div>
+				`;
+				document.body.appendChild(menu);
+
+				// Close button
+				document.getElementById('vpm-close-btn').addEventListener('click', closeMenu);
+				// Close on backdrop click
+				menu.addEventListener('click', function(e) {
+					if (e.target === menu) closeMenu();
+				});
+				// Close on nav link click
+				menu.querySelectorAll('a').forEach(function(a) {
+					a.addEventListener('click', function() {
+						closeMenu();
+					});
+				});
+				// Close on ESC
+				document.addEventListener('keydown', function(e) {
+					if (e.key === 'Escape') closeMenu();
+				});
+			}
+
+			function openMenu() {
+				const m = document.getElementById('vp-mobile-menu');
+				if (m) {
+					m.classList.add('open');
+					document.body.style.overflow = 'hidden';
+				}
+			}
+
+			function closeMenu() {
+				const m = document.getElementById('vp-mobile-menu');
+				if (m) {
+					m.style.animation = 'vpMenuOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards';
+					m.style.setProperty('--scale-from', '1');
+					setTimeout(function() {
+						m.classList.remove('open');
+						m.style.animation = '';
+						document.body.style.overflow = '';
+					}, 250);
+				}
+				// Show the React hamburger button again
+				const reactBtn = document.querySelector('[aria-label="Toggle mobile menu"]');
+				if (reactBtn) reactBtn.style.visibility = '';
+			}
+
+			function interceptReactMenu() {
+				// Intercept the hamburger button click
+				const reactBtn = document.querySelector('[aria-label="Toggle mobile menu"]');
+				if (reactBtn && !reactBtn.dataset.vpIntercepted) {
+					reactBtn.dataset.vpIntercepted = 'true';
+					reactBtn.addEventListener('click', function(e) {
+						e.stopImmediatePropagation();
+						// Check if React menu is already open (look for the fixed inset-0 z-[90] div)
+						const reactMenu = document.querySelector('[class*="z-\\[90\\]"][class*="fixed"][class*="inset-0"]');
+						if (reactMenu) {
+							// It's about to open - prevent that and open ours instead
+						}
+						openMenu();
+					}, true); // capture phase to intercept before React
+				}
+			}
+
+			// Initialize after React mounts
+			const observer = new MutationObserver(function() {
+				interceptReactMenu();
+				// Hide React's default mobile overlay (the one React renders)
+				const reactMenuOverlay = document.querySelector('[class*="z-\\[90\\]"][class*="fixed"][class*="inset-0"][class*="md\\:hidden"]');
+				if (reactMenuOverlay) {
+					reactMenuOverlay.style.display = 'none';
+				}
+			});
+
+			document.addEventListener('DOMContentLoaded', function() {
+				createMenu();
+				observer.observe(document.body, { childList: true, subtree: true });
+			});
+		})();
+
+		// ============================================================
+		//  SOCIAL MEDIA HANDLES SECTION
+		// ============================================================
+		(function() {
+			const SOCIAL_HANDLES = [
+				{
+					name: 'Vikram Presence',
+					handle: '@vikrampresence',
+					platform: 'youtube',
+					count: '12K Subscribers',
+					url: 'https://youtube.com/@vikrampresence?si=S6KREibiIGo7nyYN',
+					avatar: '/assets/vp-logo.jpg'
+				},
+				{
+					name: 'Vikram Presence',
+					handle: '@vikram_presence',
+					platform: 'instagram',
+					count: '15K Followers',
+					url: 'https://www.instagram.com/vikram_presence',
+					avatar: '/assets/vp-logo.jpg'
+				},
+				{
+					name: 'Vikram Presence',
+					handle: 'WhatsApp Community',
+					platform: 'whatsapp',
+					count: 'Join the group',
+					url: 'https://wa.me/917670926198',
+					avatar: '/assets/vp-logo.jpg'
+				},
+			];
+
+			const ICONS = {
+				youtube: `<svg width="18" height="18" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+				instagram: `<svg width="18" height="18" viewBox="0 0 24 24" fill="url(#ig-grad)"><defs><linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
+				whatsapp: `<svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`,
+			};
+
+			function buildSocialSection() {
+				const section = document.createElement('div');
+				section.id = 'vp-social-section';
+				section.innerHTML = `
+					<p class="vps-label">Find me online</p>
+					<h2 class="vps-title">Follow my <span>journey</span></h2>
+					${SOCIAL_HANDLES.map(s => `
+						<a href="${s.url}" target="_blank" rel="noopener" class="vps-card">
+							<img class="vps-avatar" src="${s.avatar}" alt="${s.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22><rect width=%2256%22 height=%2256%22 rx=%2228%22 fill=%22%23E2F034%22/><text x=%2250%25%22 y=%2255%25%22 font-size=%2224%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23000%22>${s.name[0]}</text></svg>'">
+							<div class="vps-info">
+								<div class="vps-name">${s.name}</div>
+								<div class="vps-meta">
+									${ICONS[s.platform]}
+									<span>${s.count}</span>
+								</div>
+							</div>
+							<span class="vps-arrow">›</span>
+						</a>
+					`).join('')}
+				`;
+				return section;
+			}
+
+			// Inject the social section before the footer
+			function injectSocialSection() {
+				if (document.getElementById('vp-social-section')) return;
+				const footer = document.querySelector('footer');
+				if (footer) {
+					footer.parentNode.insertBefore(buildSocialSection(), footer);
+				}
+			}
+
+			const socialObserver = new MutationObserver(function() {
+				injectSocialSection();
+			});
+
+			document.addEventListener('DOMContentLoaded', function() {
+				socialObserver.observe(document.body, { childList: true, subtree: true });
+				setTimeout(injectSocialSection, 1500);
+			});
+		})();
+
+		// ============================================================
+		//  CLEANUP OBSERVER - Hide fake toasts & reviews
+		// ============================================================
+		const cleanupObserver = new MutationObserver(() => {
+			try {
+				const divs = document.querySelectorAll('div');
+				divs.forEach(div => {
+					const className = div.className;
+					if (typeof className === 'string' &&
+						className.includes('fixed') &&
+						(className.includes('bottom-5') || className.includes('bottom-8')) &&
+						(className.includes('left-5') || className.includes('left-8')) &&
+						className.includes('z-50')) {
+						div.setAttribute('data-hide-me', 'true');
+					}
+					if (div.textContent && div.textContent.includes('Verified Buyer')) {
+						let parent = div;
+						let depth = 0;
+						while(parent && depth < 10) {
+							if (parent.style && (parent.style.position === 'fixed' || parent.style.position === 'absolute' || (parent.className && typeof parent.className === 'string' && (parent.className.includes('fixed') || parent.className.includes('absolute'))))) {
+								parent.setAttribute('data-hide-me', 'true');
+								break;
+							}
+							parent = parent.parentElement;
+							depth++;
+						}
+					}
+				});
+				const headings = document.querySelectorAll('h2');
+				headings.forEach(h2 => {
+					const text = h2.textContent || '';
+					if (text.includes('Real Reviews') || text.includes('Real Results') || text.includes('Verified Buyer')) {
+						let current = h2.parentElement;
+						let depth = 0;
+						while(current && depth < 5 && current.tagName !== 'BODY') {
+							if (current.className && typeof current.className === 'string' && (current.className.includes('py-') || current.className.includes('border-t'))) {
+								current.setAttribute('data-hide-me', 'true');
+								break;
+							}
+							current = current.parentElement;
+							depth++;
+						}
+						h2.parentElement.setAttribute('data-hide-me', 'true');
+					}
+				});
+			} catch(e) {}
+		});
+
+		cleanupObserver.observe(document.body, {
+			childList: true, subtree: true, attributes: true, characterData: true
+		});
+		setTimeout(() => { document.body.appendChild(document.createElement('span')); }, 500);
+	</script>
+</body>
+
+</html>
